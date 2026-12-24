@@ -1,77 +1,80 @@
-# CRX Police Customs
+# 🚓 CRX Police Customs (`crx_policecustoms`)
 
-A simple highly optimized, feature-rich vehicle customization script designed specifically for Police and Emergency Service departments. Built on **ox_lib** and **ox_target**, this resource provides a clean, context-menu-based interface for modifying department vehicles with support for specialized police equipment (Aerials, ALPRs, Arch Covers).
+An advanced Law Enforcement (LEO) fleet customization and upfitting system for **QBCore**, powered by **`ox_lib`** and **`ox_target`**. Designed specifically for police, sheriff, state trooper, FIB, and tactical units with one-click fleet presets, a silent emergency lightbar tester, callsign plate generation, and flexible department billing.
 
-## 🌟 Features
+---
 
-*   **Framework Agnostic:** Auto-detects **ESX** or **QBCore** (Bridge included).
-*   **Optimized Performance:** Peds only spawn when a player enters the area (0.00ms idle).
-*   **Deep Customization:**
-    *   **Performance:** Granular upgrades (Engine, Brakes, Turbo, etc.) with "Stock" reversion.
-    *   **Bodywork:** Auto-detects all visual mods including Bumpers, Fenders, Hoods, and Spoilers.
-    *   **Police Specials:** Specific support for **Arch Covers**, **Aerials**, **Exterior Trim**, and **Searchlights**.
-    *   **Lighting:** Full Xenon control (Colors & Toggles) plus Dashboard & Interior light colors.
-    *   **Extras:** Toggleable menu for vehicle extras (Lightbars, Rammbars) with state detection.
-    *   **Plates:** Change License Plate Text and Style (Blue/White, Black/Yellow, etc.).
-*   **Smart Livery System:** Supports both standard GTA liveries and Modkit (Mod 48) liveries.
-*   **Location Security:**
-    *   Configurable locations.
-    *   **Job Restrictions:** Restrict specific locations to specific departments (e.g., Sandy Shores for Sheriff only).
-    *   **Duty Checks:** Automatically checks if QBCore players are "On Duty".
+## ✨ Features
+
+* **LEO-Specific Upfitting Tools:**
+  * **Department Fleet Presets:** One-click builds for **Marked Patrol**, **Unmarked / Detective Spec** (gloss black, limo tint, livery removed), and **SWAT / Tactical Spec** (matte black, max armor, bulletproof tires).
+  * **Silent Emergency Lightbar Tester:** Activate Code 3 emergency lights directly inside the menu with muted sirens so officers can inspect lightbars, patterns, and extras before leaving the bay.
+  * **Callsign / Unit Plate Generator:** Automatically pulls the officer's QBCore `callsign` metadata to stamp their unit number onto the cruiser plate, alongside custom plate text and government/exempt plate styles.
+  * **Emergency Equipment & Extras:** Toggle lightbars, pushbars, ALPR cameras, antennas, and interior consoles (`Extra #1–#20`) with live preview.
+  * **Dual Livery Support:** Cleanly handles both standard vehicle liveries and Modkit `48` division liveries without conflicts.
+* **Full Performance & Cosmetic Suite:**
+  * Pursuit Engine tunes, Brakes, Transmission, Suspension, Ballistic Armor, Turbo, Xenon Headlight colors, Underglow, Fleet Paint palettes, Rims, and Bulletproof Run-Flat Tires.
+* **Flexible Billing & Server Security:**
+  * **Department-Covered or Paid Checkout:** Toggle `Config.FreeForPolice = true` for department-funded upfitting, or `false` to charge officers via a validated cart checkout.
+  * **Server-Side Job & Duty Verification:** Verifies the player's job and active duty status on the server before applying modifications or updating `player_vehicles` in MySQL.
+  * **Automatic Revert on Exit:** Backing out or closing the menu without confirming automatically restores the cruiser to its original state.
+* **Dual Interaction Support (`ox_target` + `[E]` Fallback):**
+  * Target the fleet mechanic ped with `ox_target` or use the built-in proximity `[E]` TextUI fallback while seated in a cruiser.
+  * Job-restricted map blips appear exclusively for authorized LEO jobs.
+
+---
 
 ## 📦 Dependencies
 
-This resource relies on the Overextended suite for its UI and targeting:
+Make sure the following resources are installed and started **before** `crx_policecustoms`:
 
-*   [ox_lib](https://github.com/overextended/ox_lib) (Interface & Logic)
-*   [ox_target](https://github.com/overextended/ox_target) (Interaction)
-*   *Framework:* `es_extended` OR `qb-core`
+* [`qb-core`](https://github.com)
+* [`ox_lib`](https://github.com)
+* [`ox_target`](https://github.com)
+* [`oxmysql`](https://github.com) *(optional, required if `Config.SaveToDatabase = true`)*
 
-## 🚀 Installation
+---
 
-1.  **Download:** Place the `crx_policecustoms` folder into your server's `resources` directory.
-2.  **Config:** Open `config.lua` to set up your workshop locations (see below).
-3.  **Start:** Add the following to your `server.cfg` (ensure it starts **after** dependencies):
-    ```cfg
-    ensure ox_lib
-    ensure ox_target
-    ensure crx_policecustoms
-    ```
-   
-## config.lua
+## 🛠️ Installation
 
+1. Download or clone the repository and place the folder into your server's `resources` directory.
+2. Ensure the folder is named **`crx_policecustoms`**.
+3. Edit `config.lua` to configure your authorized jobs (`police`, `bcso`, `lssd`, `sasp`, `fib`, `noose`), locations, presets, and billing preferences.
+4. Add the following line to your `server.cfg`:
+   ```cfg
+   ensure crx_policecustoms
+   ```
+5. Restart your server.
+
+---
+
+## 📍 Default Station Locations
+
+* **Mission Row Customs** (`police`, `fib`, `noose`, `sasp`)
+* **Alta Police Customs** (`police`, `fib`, `noose`, `sasp`)
+* **Vespucci Customs** (`police`, `fib`, `noose`, `sasp`)
+* **Davis Sheriff Customs** (`bcso`, `lssd`, `fib`, `noose`, `sasp`)
+* **Sandy Shores Customs** (`bcso`, `lssd`, `fib`, `noose`, `sasp`)
+* **Paleto Bay Customs** (`bcso`, `lssd`, `fib`, `noose`, `sasp`)
+
+---
+
+## ⚙️ Configuration Overview (`config.lua`)
+
+```lua
+Config.PedModel = 'ig_trafficwarden'
+Config.UseTarget = true
+Config.UseTextUIFallback = true -- Allows [E] prompt inside bay if target isn't used
+
+Config.FreeForPolice = true     -- Set to false to require officer payment at checkout
+Config.PaymentAccount = 'bank'  -- 'cash', 'bank', or 'both'
+Config.SaveToDatabase = true    -- Saves mods to player_vehicles if owned
+Config.UseAnimations = false    -- Enable fleet mechanic walk-up & hood animation
 ```
-Config = {}
 
--- The Ped model to spawn at the workshop
-Config.PedModel = 's_m_y_cop_01'
+---
 
-Config.Locations = {
-    {
-        label = "Mission Row PD",
-        coords = vector4(441.05, -981.56, 30.69, 90.0), -- X, Y, Z, Heading
-        jobs = { "police", "lspd" } -- Jobs allowed to use THIS specific spot
-    },
-    {
-        label = "Sandy Shores Sheriff",
-        coords = vector4(1853.07, 3688.40, 34.27, 210.0),
-        jobs = { "sheriff", "bcso" } -- Jobs allowed here
-    },
-    -- Add as many locations as you need...
-}
-```
+## 👨‍💻 Author & Credits
 
-Open config.lua to manage your locations. You can define which jobs have access to which specific workshop. 
-
-Go On Duty: Ensure your character is clocked in (if using QBCore).
-Enter Vehicle: Get into the police vehicle you wish to modify.
-Drive to Location: Go to one of the points defined in your config.
-Exit the vehicle (or stay inside if your target allows).
-Hold Left Alt (Target Key) and look at the mechanic Ped.
-Select "Modify Department Vehicle". 
-
-Troubleshooting
-Menu won't open? Ensure you are in a vehicle.
-Ensure your job matches the jobs list for that specific location in config.lua.(QBCore)
-Ensure you are /onduty."Unavailable" Messages?
-The menu auto-hides categories (like Spoilers or Extras) if the specific car you are in does not support them. This is intended behavior to keep the menu clean.
+* **Author:** `I_AM_FULLYCRX` (`fullcrxstiano_7`)
+* **Framework:** QBCore + Overextended (`ox_lib` / `ox_target` / `oxmysql`)
